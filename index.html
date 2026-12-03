@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunk Buddy — Kinetic 75% Attendance Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Syne:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Subtle Mesh Backdrop -->
+  <div class="mesh-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Top Floating Studio Bar -->
+    <header class="studio-nav reveal">
+      <div class="brand-lockup">
+        <div class="brand-mark">
+          <span class="mark-pulse"></span>
+          <span>75</span>
+        </div>
+        <div>
+          <h1>BUNK BUDDY</h1>
+          <p>Attendance Intelligence Studio</p>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="rule-pill">
+          <span class="dot-live"></span>
+          Rule: <strong>75% Minimum</strong>
+        </div>
+        <button id="themeToggle" class="icon-toggle" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+          <span class="theme-icon">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="bento-grid">
+
+      <!-- BENTO 1: Tactile Input Console -->
+      <section class="bento-card input-console reveal" style="--delay: 0.08s">
+        <div class="card-tag-row">
+          <span class="pill-tag">01 / INPUT CONSOLE</span>
+          <div class="preset-group">
+            <button type="button" class="preset-chip" data-a="26" data-t="30" data-n="Data Structures">Safe Demo</button>
+            <button type="button" class="preset-chip" data-a="14" data-t="22" data-n="Automata Theory">Danger Demo</button>
+          </div>
+        </div>
+
+        <h2 class="bento-title">Check your margin.</h2>
+        <p class="bento-sub">Type your lectures or tap the steppers to watch your live safety level react.</p>
+
+        <div class="field-stack">
+          <div class="field">
+            <label for="subjectName">SUBJECT TITLE <span class="opt">(OPTIONAL)</span></label>
+            <input type="text" id="subjectName" placeholder="e.g. Database Management Systems" autocomplete="off" />
+          </div>
+
+          <div class="stepper-row">
+            <div class="field">
+              <label for="attendedInput">ATTENDED</label>
+              <div class="stepper-box">
+                <button type="button" class="step-btn" data-target="attendedInput" data-step="-1">−</button>
+                <input type="number" id="attendedInput" min="0" placeholder="0" />
+                <button type="button" class="step-btn" data-target="attendedInput" data-step="1">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="totalInput">TOTAL HELD</label>
+              <div class="stepper-box">
+                <button type="button" class="step-btn" data-target="totalInput" data-step="-1">−</button>
+                <input type="number" id="totalInput" min="0" placeholder="0" />
+                <button type="button" class="step-btn" data-target="totalInput" data-step="1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Error Alert -->
+        <div id="errorAlert" class="error-pill hidden" role="alert">
+          <span class="err-icon">!</span>
+          <span id="errorText">Attended classes cannot exceed total classes.</span>
+        </div>
+
+        <div class="console-actions">
+          <button type="button" id="saveSubjectBtn" class="btn-solid">
+            <span>Add to Semester Board</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button type="button" id="clearBtn" class="btn-subtle">Reset</button>
+        </div>
+      </section>
+
+      <!-- BENTO 2: 3D Liquid Wave Attendance Vessel -->
+      <section class="bento-card tank-card reveal" id="tankCard" style="--delay: 0.16s">
+        <div class="card-tag-row">
+          <span class="pill-tag">02 / LIVE TELEMETRY</span>
+          <span class="status-badge" id="statusBadge">AWAITING INPUT</span>
+        </div>
+
+        <div class="tank-stage">
+          <div class="liquid-vessel" id="liquidVessel">
+            <!-- 75% Threshold Laser Line -->
+            <div class="threshold-line">
+              <span>75% LINE</span>
+            </div>
+
+            <!-- Rising Animated Liquid Layer -->
+            <div class="liquid-fill" id="liquidFill" style="height: 0%;">
+              <svg class="wave wave-back" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,40 C150,90 350,0 600,45 C850,90 1050,10 1200,40 L1200,120 L0,120 Z"></path>
+              </svg>
+              <svg class="wave wave-front" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 C200,0 400,95 600,45 C800,-5 1000,90 1200,50 L1200,120 L0,120 Z"></path>
+              </svg>
+              <!-- Floating Bubbles -->
+              <span class="bubble b1"></span>
+              <span class="bubble b2"></span>
+              <span class="bubble b3"></span>
+              <span class="bubble b4"></span>
+            </div>
+
+            <!-- Center Readout -->
+            <div class="vessel-readout">
+              <div class="big-percent" id="percentDisplay">0.0%</div>
+              <div class="ratio-sub" id="ratioDisplay">0 / 0 classes</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENTO 3: Kinetic Verdict & Visual Forecast Strip -->
+      <section class="bento-card verdict-card reveal" id="verdictCard" style="--delay: 0.24s">
+        <div class="verdict-top">
+          <div>
+            <span class="pill-tag">03 / SMART VERDICT</span>
+            <h3 id="verdictHeadline">Enter your attendance numbers to calculate.</h3>
+            <p id="verdictSubtext">We'll instantly calculate your exact bunk cushion or consecutive recovery streak.</p>
+          </div>
+          <div class="kpi-pair">
+            <div class="kpi-tile kpi-safe">
+              <span class="kpi-label">SAFE BUNKS</span>
+              <strong id="bunkCounter">—</strong>
+            </div>
+            <div class="kpi-tile kpi-danger">
+              <span class="kpi-label">MUST ATTEND</span>
+              <strong id="recoverCounter">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Class Block Strip -->
+        <div class="forecast-strip">
+          <span class="forecast-label" id="forecastLabel">CLASS SIMULATION TIMELINE</span>
+          <div class="dot-matrix" id="dotMatrix">
+            <span class="dot-placeholder">No active projection yet — try a Demo Preset above.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENTO 4: Level-Up Multi-Subject Semester Board -->
+      <section class="bento-card board-card reveal" style="--delay: 0.32s">
+        <div class="board-header">
+          <div>
+            <span class="pill-tag">04 / LEVEL-UP TRACKER</span>
+            <h2 class="bento-title">Semester Subject Board</h2>
+          </div>
+
+          <div class="aggregate-pill" id="aggregatePill">
+            <span class="agg-label">OVERALL AGGREGATE</span>
+            <strong id="overallPercent">0.0%</strong>
+          </div>
+        </div>
+
+        <div id="subjectGrid" class="subject-grid">
+          <!-- Subject cards injected by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="studio-footer reveal" style="--delay: 0.4s">
+      <span>Engineered by <strong>Nivesh Bhoir</strong></span>
+      <span>•</span>
+      <span>Ascent Labs Web Development Internship (Level 1 — Task 2)</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
